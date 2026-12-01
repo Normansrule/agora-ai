@@ -1,0 +1,22 @@
+[package]
+name = "agora-cli"
+description = "Agora AI in a terminal: convene a council of local models, watch it deliberate, and open the glass seat"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "agora"
+path = "src/main.rs"
+
+[dependencies]
+agora-core = { path = "../agora-core" }
+agora-glass = { path = "../agora-glass" }
+agora-ollama = { path = "../agora-ollama" }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+agora-testkit = { path = "../agora-testkit" }

@@ -1,0 +1,117 @@
+{
+  "about": "Test models for the fake Ollama. Every number here is made up for tests and labeled so; none describes a real model.",
+  "models": {
+    "test-alpha:2b": {
+      "arch": "llama",
+      "info": {
+        "block_count": 4,
+        "embedding_length": 256,
+        "attention.head_count": 8,
+        "attention.head_count_kv": 2,
+        "feed_forward_length": 768,
+        "context_length": 4096,
+        "vocab_size": 512
+      },
+      "quant": "Q8_0",
+      "order": "alpha",
+      "tokenDelayMs": 4
+    },
+    "test-beta:4b": {
+      "arch": "llama",
+      "info": {
+        "block_count": 6,
+        "embedding_length": 320,
+        "attention.head_count": 10,
+        "attention.head_count_kv": 5,
+        "feed_forward_length": 960,
+        "context_length": 8192,
+        "vocab_size": 512
+      },
+      "quant": "Q4_K_M",
+      "order": "reverse",
+      "tokenDelayMs": 3
+    },
+    "test-gamma:moe": {
+      "arch": "qwen3moe",
+      "info": {
+        "block_count": 3,
+        "embedding_length": 192,
+        "attention.head_count": 6,
+        "attention.head_count_kv": 2,
+        "feed_forward_length": 384,
+        "context_length": 32768,
+        "expert_count": 8,
+        "expert_used_count": 2,
+        "vocab_size": 512
+      },
+      "quant": "Q4_K_M",
+      "order": "alpha",
+      "tokenDelayMs": 2
+    },
+    "test-slowload:1b": {
+      "arch": "llama",
+      "info": {
+        "block_count": 2,
+        "embedding_length": 128,
+        "attention.head_count": 4,
+        "context_length": 2048
+      },
+      "quant": "F16",
+      "order": "alpha",
+      "tokenDelayMs": 2,
+      "loadMs": 1500
+    },
+    "test-badballot:1b": {
+      "arch": "llama",
+      "info": {
+        "block_count": 2,
+        "embedding_length": 128,
+        "attention.head_count": 4,
+        "attention.head_count_kv": 4,
+        "context_length": 2048
+      },
+      "quant": "F16",
+      "order": "alpha",
+      "tokenDelayMs": 2,
+      "badBallot": true
+    },
+    "test-timeout:1b": {
+      "arch": "llama",
+      "info": {
+        "block_count": 2,
+        "embedding_length": 128,
+        "attention.head_count": 4,
+        "attention.head_count_kv": 4,
+        "context_length": 2048
+      },
+      "quant": "F16",
+      "timeout": true
+    },
+    "test-error:1b": {
+      "arch": "llama",
+      "info": {
+        "block_count": 2,
+        "embedding_length": 128,
+        "attention.head_count": 4,
+        "attention.head_count_kv": 4,
+        "context_length": 2048
+      },
+      "quant": "F16",
+      "error500": true
+    },
+    "test-thinker:1b": {
+      "arch": "qwen3",
+      "info": {
+        "block_count": 2,
+        "embedding_length": 128,
+        "attention.head_count": 4,
+        "attention.head_count_kv": 2,
+        "context_length": 40960
+      },
+      "quant": "Q4_K_M",
+      "order": "alpha",
+      "tokenDelayMs": 2,
+      "thinks": true
+    }
+  }
+}

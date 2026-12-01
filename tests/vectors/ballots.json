@@ -1,0 +1,1983 @@
+{
+ "about": "parse_ballot(text, letters, own): the last JSON block with a ranking, else the last RANKING line; own letter, unknown letters, and repeats dropped; null if nothing valid",
+ "cases": [
+  {
+   "text": "{\"ranking\":[\"C\",\"A\"]}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": [
+    "C",
+    "A"
+   ],
+   "hand": true
+  },
+  {
+   "text": "Here is my vote.\n{\"ranking\": [\"B\", \"A\", \"C\"], \"why\": \"B is clearest\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": [
+    "A",
+    "C"
+   ],
+   "hand": true
+  },
+  {
+   "text": "{\"ranking\":[\"a\",\"answer c\"]}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": [
+    "A",
+    "C"
+   ],
+   "hand": true
+  },
+  {
+   "text": "{\"ranking\":[\"Z\",\"C\",\"C\",\"A\"]}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": [
+    "C",
+    "A"
+   ],
+   "hand": true
+  },
+  {
+   "text": "{\"ranking\":[\"B\"]}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": null,
+   "hand": true
+  },
+  {
+   "text": "I like C best, then A",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": null,
+   "hand": true
+  },
+  {
+   "text": "RANKING: c, a",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": [
+    "C",
+    "A"
+   ],
+   "hand": true
+  },
+  {
+   "text": "ranking = D > A > E",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "B",
+   "ranking": [
+    "D",
+    "A",
+    "E"
+   ],
+   "hand": true
+  },
+  {
+   "text": "Ranking: A, C\nOn reflection:\nRANKING: C, A",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": [
+    "C",
+    "A"
+   ],
+   "hand": true
+  },
+  {
+   "text": "{\"ranking\":[\"A\"]} and then {\"note\":\"{not json\"} {\"ranking\":[\"C\"]}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": [
+    "C"
+   ],
+   "hand": true
+  },
+  {
+   "text": "{\"why\":\"a } brace in a string\", \"ranking\":[\"C\",\"A\"]}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": [
+    "C",
+    "A"
+   ],
+   "hand": true
+  },
+  {
+   "text": "garbage {{{ ]]]",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": null,
+   "hand": true
+  },
+  {
+   "text": "",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": null,
+   "hand": true
+  },
+  {
+   "text": "{\"ranking\": \"C, A\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": null,
+   "hand": true
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\" A.\", \"answer b\", \"A\", \"Z\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "B",
+   "ranking": [
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"D\", \"D\", 3, \"answer b\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "C",
+   "ranking": [
+    "D",
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING: B, answer b, Z, 3, C, B",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "text": "no ballot here [3, 'Z', 3]",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": null,
+   "ranking": null
+  },
+  {
+   "text": "no ballot here []",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "C",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"B\", \"A\", \"A\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "B",
+   "ranking": [
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"B\", \"B\", 3, \"answer a\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\" A.\", \"B\", 3, \"C\", \"answer a\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"answer d\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "C",
+   "ranking": [
+    "D"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"Z\", \"Z\", \" A.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "C",
+   "ranking": [
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"Z\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "no ballot here ['answer b']",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\" C.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "C"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\" A.\", \"Z\", \"A\", \"B\", \"A\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING: ",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "C",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"C\", \"C\", \"Z\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": [
+    "C"
+   ]
+  },
+  {
+   "text": "no ballot here ['A']",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": null,
+   "ranking": null
+  },
+  {
+   "text": "no ballot here ['Z']",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"B\", \"answer c\", \"Z\", \"C\", 3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "C",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"Z\", \"answer b\", 3, 3, \" B.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING: D, D, 3, B, A,  C.",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": null,
+   "ranking": [
+    "D",
+    "B",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "text": "no ballot here ['B']",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: C",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "B",
+   "ranking": [
+    "C"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"A\", \"B\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"B\", \"A\", 3, \"Z\", 3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": null,
+   "ranking": [
+    "B",
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"D\", \"D\", \"D\", \"D\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": null,
+   "ranking": [
+    "D"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"C\", \" C.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "C",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"B\", \"B\", 3, \"A\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "D",
+   "ranking": [
+    "B",
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"A\", \"D\", \"C\", \" C.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "E",
+   "ranking": [
+    "A",
+    "D",
+    "C"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\" B.\", \"A\", \"Z\", 3, \" B.\", \"Z\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING: B, A,  B., answer b, 3, C",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "B",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"D\", \"A\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "A",
+   "ranking": [
+    "D"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"C\", \"answer a\", \"A\", \"answer b\", \"Z\", 3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "A",
+   "ranking": [
+    "C",
+    "B"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"A\", \"E\", \"E\", \"A\", \" B.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "A",
+   "ranking": [
+    "E",
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING: answer b,  A.",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "B",
+   "ranking": [
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"A\", 3, \"B\", \"B\", \"B\", 3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "B",
+   "ranking": [
+    "A"
+   ]
+  },
+  {
+   "text": "no ballot here ['A', 'A', 'Z', 'A', 'C', ' C.']",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "C",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: A, answer a, 3, 3",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "D",
+   "ranking": [
+    "A"
+   ]
+  },
+  {
+   "text": "no ballot here ['D', 'A', 'answer b', 'answer d', 'A']",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "no ballot here ['A', 'E', 'A']",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "E",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": null,
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"C\", \"B\", 3, \" C.\", \"A\", \"answer b\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "C",
+   "ranking": [
+    "B",
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"D\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "A",
+   "ranking": [
+    "D"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "E",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\" B.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"C\", \"E\", \"D\", \"A\", \"C\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "B",
+   "ranking": [
+    "C",
+    "E",
+    "D",
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\" A.\", \"C\", \"A\", \" A.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "text": "no ballot here []",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: A",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "B",
+   "ranking": [
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"C\", \"Z\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "C"
+   ]
+  },
+  {
+   "text": "no ballot here ['B', 'B', 'B', 'Z', 'answer b']",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": null
+  },
+  {
+   "text": "RANKING:  D., 3",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "C",
+   "ranking": [
+    "D"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"D\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "D",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: 3, C, A",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "D",
+   "ranking": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"A\", \"B\", \"D\", \"answer d\", \"A\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "C",
+   "ranking": [
+    "A",
+    "B",
+    "D"
+   ]
+  },
+  {
+   "text": "no ballot here ['answer b', 'answer a', 'A', 'D']",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "D",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "E",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: D, C, 3",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "A",
+   "ranking": [
+    "D",
+    "C"
+   ]
+  },
+  {
+   "text": "no ballot here ['E', ' A.', ' E.', 'B']",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": null,
+   "ranking": null
+  },
+  {
+   "text": "no ballot here ['C', ' D.', 'A', 3]",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "D",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"Z\", \"A\", \"A\", \"answer a\", \" A.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"C\", \" C.\", \"Z\", \"C\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": [
+    "C"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"Z\", \"A\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "B",
+   "ranking": [
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"E\", \"D\", \"A\", \"A\", \"answer a\", \"D\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "A",
+   "ranking": [
+    "E",
+    "D"
+   ]
+  },
+  {
+   "text": "no ballot here [3, 'Z', ' B.', 'Z', ' B.', 'Z']",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "C",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"Z\", \"A\", \"A\", \"A\", 3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [3, \" A.\", \"B\", \"A\", \"Z\", \"answer a\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "B",
+   "ranking": [
+    "A"
+   ]
+  },
+  {
+   "text": "RANKING: ",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "D",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: answer b,  B.,  B., A",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"D\", \"A\", \"C\", \"C\", \"answer a\", \"D\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "C",
+   "ranking": [
+    "D",
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"answer b\", \"answer b\", 3, \"B\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"answer a\", \"answer a\", \" A.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"A\", \"A\", \"Z\", \" D.\", \"D\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "B",
+   "ranking": [
+    "A",
+    "D"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"answer d\", \"Z\", \"C\", \"Z\", \"A\", \"C\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "D",
+   "ranking": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "text": "RANKING: Z, answer a, B, answer d, D",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "B",
+   "ranking": [
+    "A",
+    "D"
+   ]
+  },
+  {
+   "text": "no ballot here ['C', ' D.']",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "no ballot here ['answer b', ' A.', 'Z', 'A']",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "E",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [3, \"A\", \"answer b\", 3, \"answer a\", \"Z\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": null,
+   "ranking": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"Z\", \"B\", 3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: ",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": null,
+   "ranking": null
+  },
+  {
+   "text": "RANKING: Z, A, 3, D",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": null,
+   "ranking": [
+    "A",
+    "D"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"D\", 3, 3, \" C.\", \"D\", \"Z\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "A",
+   "ranking": [
+    "D",
+    "C"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\" C.\", 3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "C"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [3, \"Z\", \"D\", \"answer d\", \"answer b\", 3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "D",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"answer a\", \" C.\", \"C\", 3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": [
+    "C"
+   ]
+  },
+  {
+   "text": "no ballot here ['answer c', 'A']",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\" B.\", \"D\", \"B\", 3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "D",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING: B",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING: 3, answer b,  A.,  B., C",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "B",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "text": "RANKING: ",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "C",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"A\", 3, \"B\", 3, \"A\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": null,
+   "ranking": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"B\", \"A\", \"C\", \"A\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "D",
+   "ranking": [
+    "B",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "text": "no ballot here []",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: Z",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "E",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\" C.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "C"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"answer a\", 3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "B",
+   "ranking": [
+    "A"
+   ]
+  },
+  {
+   "text": "RANKING:  B.",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: A, B, C, answer c, 3",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"A\", \"B\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": null,
+   "ranking": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "text": "no ballot here ['Z']",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"B\", \" B.\", 3, \"Z\", \"answer b\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING:  A., A, 3, 3, 3",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: 3, B",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"A\", \"A\", \"D\", \"D\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "B",
+   "ranking": [
+    "A",
+    "D"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"Z\", \" B.\", \"Z\", \"answer c\", \"C\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "C",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING: C, answer c",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "D",
+   "ranking": [
+    "C"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"D\", \" D.\", 3, \"C\", \"answer c\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "A",
+   "ranking": [
+    "D",
+    "C"
+   ]
+  },
+  {
+   "text": "no ballot here [3, ' A.']",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "D",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"A\", \"B\", \" B.\", \"B\", 3, \"Z\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING: A",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": null,
+   "ranking": [
+    "A"
+   ]
+  },
+  {
+   "text": "RANKING:  C., answer d, answer e, E, 3",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "A",
+   "ranking": [
+    "C",
+    "D",
+    "E"
+   ]
+  },
+  {
+   "text": "RANKING: C, C, B, Z",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "C",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING: Z, C",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "C"
+   ]
+  },
+  {
+   "text": "no ballot here []",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"A\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: 3, 3",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: ",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: Z, 3, B",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING:  D., B, B, B, D, 3",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": null,
+   "ranking": [
+    "D",
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING:  B.",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "C",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING: answer b, answer a, B",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "B",
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"answer b\", \" A.\", \"A\", \"B\", \"answer b\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": null,
+   "ranking": null
+  },
+  {
+   "text": "RANKING: Z",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": null,
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [3, \"D\", \"Z\", \"answer a\", \"Z\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "C",
+   "ranking": [
+    "D",
+    "A"
+   ]
+  },
+  {
+   "text": "RANKING: 3,  C.",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": null,
+   "ranking": [
+    "C"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "D",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"A\", \"A\", \"answer b\", \"C\", \"D\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "B",
+   "ranking": [
+    "A",
+    "C",
+    "D"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "RANKING: A, 3, Z, Z, answer b",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": [
+    "A"
+   ]
+  },
+  {
+   "text": "no ballot here [' C.', 'B', 3]",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"Z\", \" A.\", 3], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": null,
+   "ranking": [
+    "A"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "B",
+   "ranking": null
+  },
+  {
+   "text": "no ballot here [' B.', 'E', 'C']",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "no ballot here ['Z', 'C', 'B']",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"A\", \" C.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "text": "RANKING: answer a, Z, C, 3, B, Z",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": null,
+   "ranking": [
+    "A",
+    "C",
+    "B"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\" C.\", 3, \"Z\", \"answer a\", \"B\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "A",
+   "ranking": [
+    "C",
+    "B"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\" C.\", \"A\", \" D.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "A",
+   "ranking": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\" E.\", \"E\", \"E\", \"A\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "own": "A",
+   "ranking": [
+    "E"
+   ]
+  },
+  {
+   "text": "RANKING: answer c, answer a",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "A",
+   "ranking": [
+    "C"
+   ]
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"Z\", \"C\", \"A\", \"Z\", \"Z\", \" B.\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "C",
+   "ranking": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING:  A.",
+   "letters": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "own": "A",
+   "ranking": null
+  },
+  {
+   "text": "Thoughts first.\n{\"ranking\": [\"Z\", \"answer b\"], \"why\": \"x\"}",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": "A",
+   "ranking": [
+    "B"
+   ]
+  },
+  {
+   "text": "RANKING: B, 3",
+   "letters": [
+    "A",
+    "B"
+   ],
+   "own": null,
+   "ranking": [
+    "B"
+   ]
+  }
+ ]
+}

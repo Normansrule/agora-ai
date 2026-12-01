@@ -1,0 +1,61 @@
+{
+ "about": "find_quote(answer, quote): curly quotes and dashes folded, ASCII letters lower-cased, whitespace runs collapsed; start and end (exclusive) count Unicode characters of the original answer",
+ "cases": [
+  {
+   "answer": "The sky is “blue”.",
+   "quote": "sky is \"blue\"",
+   "found": true,
+   "start": 4,
+   "end": 17,
+   "hand": true
+  },
+  {
+   "answer": "Water boils at 100 °C at sea level.",
+   "quote": "boils at 100 °C",
+   "found": true,
+   "start": 6,
+   "end": 21,
+   "hand": true
+  },
+  {
+   "answer": "Line one.\n\n   Line   two.",
+   "quote": "one. line two",
+   "found": true,
+   "start": 5,
+   "end": 24,
+   "hand": true
+  },
+  {
+   "answer": "Rome — the capital.",
+   "quote": "Rome - the capital",
+   "found": true,
+   "start": 0,
+   "end": 18,
+   "hand": true
+  },
+  {
+   "answer": "Nothing here.",
+   "quote": "something else",
+   "found": false,
+   "start": null,
+   "end": null,
+   "hand": true
+  },
+  {
+   "answer": "Anything.",
+   "quote": "   ",
+   "found": false,
+   "start": null,
+   "end": null,
+   "hand": true
+  },
+  {
+   "answer": "Café au lait 🍵 is good.",
+   "quote": "au lait 🍵",
+   "found": true,
+   "start": 5,
+   "end": 14,
+   "hand": true
+  }
+ ]
+}

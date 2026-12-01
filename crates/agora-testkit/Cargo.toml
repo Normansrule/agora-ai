@@ -1,0 +1,13 @@
+[package]
+name = "agora-testkit"
+description = "Test helpers for Agora AI: a stand-in for Ollama that serves the test models in tools/fake-ollama"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+serde_json = { workspace = true }

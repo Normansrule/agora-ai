@@ -1,0 +1,51 @@
+{
+ "about": "parse_critique(text, letters, own): the last JSON block with stances; stance words folded to agree/object; own and unknown letters dropped",
+ "cases": [
+  {
+   "text": "{\"stances\":[{\"answer\":\"A\",\"stance\":\"agree\",\"point\":\"clear\",\"quote\":\"the sky\"},{\"answer\":\"C\",\"stance\":\"disagree\",\"point\":\"wrong year\",\"quote\":\"in 1999\"}]}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "stances": [
+    {
+     "letter": "A",
+     "stance": "agree",
+     "point": "clear",
+     "quote": "the sky"
+    },
+    {
+     "letter": "C",
+     "stance": "object",
+     "point": "wrong year",
+     "quote": "in 1999"
+    }
+   ],
+   "hand": true
+  },
+  {
+   "text": "{\"stances\":[{\"answer\":\"B\",\"stance\":\"agree\"},{\"answer\":\"A\",\"stance\":\"maybe\"}]}",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "stances": [],
+   "hand": true
+  },
+  {
+   "text": "no json",
+   "letters": [
+    "A",
+    "B",
+    "C"
+   ],
+   "own": "B",
+   "stances": [],
+   "hand": true
+  }
+ ]
+}

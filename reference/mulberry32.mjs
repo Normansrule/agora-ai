@@ -1,0 +1,4 @@
+// mulberry32.mjs: the published JavaScript form of mulberry32 (Tommy Ettinger), used only to check the Python reference.
+export function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+export function permute(n, seed) { const r = mulberry32(seed), p = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; }
+if (process.argv[2] === "dump") { const out = []; for (const seed of [0, 1, 42, 43, 123456789, 4294967295, 2654435769]) { const r = mulberry32(seed); out.push({ seed, draws: Array.from({ length: 6 }, () => r()), perm8: permute(8, seed) }); } console.log(JSON.stringify(out)); }

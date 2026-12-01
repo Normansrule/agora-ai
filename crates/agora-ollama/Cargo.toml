@@ -1,0 +1,17 @@
+[package]
+name = "agora-ollama"
+description = "Agora AI's link to Ollama on this computer: a small HTTP client that refuses any host but this one, and a driver that runs a council through it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+agora-core = { path = "../agora-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+agora-testkit = { path = "../agora-testkit" }

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # rustup is on GitHub's runners; rust-toolchain.toml names the same channel, target, and components
+      - name: Toolchain
+        run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
+      - name: Tests
+        run: cargo test --workspace --no-fail-fast
+      - name: Release build of the command
+        run: cargo build --release -p agora-cli
+
+  lint:
+    name: Lint and WebAssembly
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Toolchain
+        run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: The core and the glass seat build for the web
+        run: cargo build -p agora-core -p agora-glass --target wasm32-unknown-unknown
+      - name: The reference vectors are what the references write
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet numpy==2.2.6 gguf==0.17.1 tokenizers==0.23.3
+          .venv/bin/python reference/make_vectors.py
+          .venv/bin/python reference/glass/test_model_ref.py
+          .venv/bin/python reference/glass/make_glass_vectors.py
+          git diff --exit-code tests/vectors
