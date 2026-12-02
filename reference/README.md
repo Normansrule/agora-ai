@@ -17,5 +17,6 @@ python3 reference/glass/test_model_ref.py
 python3 reference/glass/make_glass_vectors.py
 ```
 
-The scripts are deterministic, so running them again should leave `git status` clean. The test models in
+The scripts are deterministic. On another processor the last bits of some NumPy results can differ, so CI checks a
+fresh run with `reference/compare_vectors.py`, which allows real numbers to differ by one part in 10^9 and nothing else. The test models in
 `tests/vectors/glass/` have random weights; no number in them comes from a real model.

@@ -44,7 +44,8 @@ jobs:
         run: |
           python3 -m venv .venv
           .venv/bin/pip install --quiet numpy==2.2.6 gguf==0.17.1 tokenizers==0.23.3
+          cp -r tests/vectors "$RUNNER_TEMP/committed-vectors"
           .venv/bin/python reference/make_vectors.py
           .venv/bin/python reference/glass/test_model_ref.py
           .venv/bin/python reference/glass/make_glass_vectors.py
-          git diff --exit-code tests/vectors
+          .venv/bin/python reference/compare_vectors.py "$RUNNER_TEMP/committed-vectors" tests/vectors
